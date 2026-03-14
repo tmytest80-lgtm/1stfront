@@ -1,0 +1,457 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Premium Design Tokens ───────────────────────────────── */
+:root {
+  --app-primary: #6366f1;
+  --app-primary-dark: #4f46e5;
+  --app-primary-glow: rgba(99, 102, 241, 0.35);
+  --app-secondary: #f59e0b;
+  --app-accent: #10b981;
+  --app-bg: #f0f2f8;
+  --app-paper: #ffffff;
+  --app-text: #0f172a;
+  --app-text-secondary: #64748b;
+  --app-border: rgba(15, 23, 42, 0.08);
+  --sidebar-w: 260px;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Animated gradient border angle */
+  --angle: 0deg;
+}
+
+/* ─── Base ──────────────────────────────────────────────────── */
+@layer base {
+  body {
+    background-color: var(--app-bg);
+    color: var(--app-text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body:not([data-theme="dark"]) {
+    background-color: var(--app-bg);
+    background-image: none;
+  }
+
+  body[data-theme="dark"] {
+    background-color: #0f172a;
+    color: #f8fafc;
+    background-image: none;
+  }
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────── */
+
+/* Entrance */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+
+  80% {
+    transform: scale(0.97);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Continuous */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-100%) skewX(-15deg);
+  }
+
+  100% {
+    transform: translateX(250%) skewX(-15deg);
+  }
+}
+
+@keyframes pulseGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--app-primary-glow);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+@keyframes pulseGlowBtn {
+
+  0%,
+  100% {
+    box-shadow: 0 4px 20px var(--app-primary-glow), 0 8px 32px var(--app-primary-glow);
+  }
+
+  50% {
+    box-shadow: 0 4px 30px rgba(99, 102, 241, 0.55), 0 8px 40px rgba(99, 102, 241, 0.35);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  33% {
+    transform: translateY(-18px) rotate(2deg);
+  }
+
+  66% {
+    transform: translateY(-8px) rotate(-1.5deg);
+  }
+}
+
+@keyframes floatReverse {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  33% {
+    transform: translateY(14px) rotate(-2deg);
+  }
+
+  66% {
+    transform: translateY(6px) rotate(1deg);
+  }
+}
+
+@keyframes rotateBorder {
+  to {
+    --angle: 360deg;
+  }
+}
+
+@keyframes progressFill {
+  from {
+    width: 0%;
+  }
+
+  to {
+    width: var(--progress-w, 75%);
+  }
+}
+
+@keyframes borderPulse {
+
+  0%,
+  100% {
+    border-color: transparent;
+  }
+
+  50% {
+    border-color: var(--app-primary);
+  }
+}
+
+@keyframes dotBlink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ─── Utility Animation Classes ───────────────────────────── */
+.animate-slide-up {
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-left {
+  animation: slideInLeft 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-bounce-in {
+  animation: bounceIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Stagger delays */
+.animate-stagger-1 {
+  animation-delay: 0ms;
+}
+
+.animate-stagger-2 {
+  animation-delay: 80ms;
+}
+
+.animate-stagger-3 {
+  animation-delay: 160ms;
+}
+
+.animate-stagger-4 {
+  animation-delay: 240ms;
+}
+
+.animate-stagger-5 {
+  animation-delay: 320ms;
+}
+
+/* Page transition */
+.page-enter {
+  animation: fadeIn 0.35s ease-out forwards, slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ─── Gradient Text (Animated) ──────────────────────────── */
+.gradient-text-animated {
+  color: var(--app-text);
+}
+
+.shimmer-text {
+  color: var(--app-text-secondary);
+}
+
+/* ─── Glass Card ────────────────────────────────────────────── */
+.glass-card {
+  background: #ffffff !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.05) !important;
+  transition: all var(--transition) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::after {
+  content: none;
+}
+
+.glass-card:hover::after {
+  opacity: 0;
+}
+
+.glass-card:hover {
+  box-shadow:
+    0 18px 30px rgba(15, 23, 42, 0.08) !important;
+  border-color: rgba(129, 140, 248, 0.35) !important;
+}
+
+body[data-theme="dark"] .glass-card {
+  background: #020617 !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: rgba(30, 64, 175, 0.6) !important;
+  box-shadow:
+    0 18px 40px rgba(15, 23, 42, 0.9) !important;
+}
+
+body[data-theme="dark"] .glass-card:hover {
+  border-color: rgba(129, 140, 248, 0.8) !important;
+  box-shadow: 0 24px 55px rgba(15, 23, 42, 1) !important;
+}
+
+/* ─── Premium Stat Card ─────────────────────────────────────── */
+.stat-card-premium {
+  cursor: pointer;
+}
+
+.stat-card-premium:hover {
+  /* Animation removed as per user request to avoid distraction */
+}
+
+/* ─── Glow Button ───────────────────────────────────────────── */
+.btn-glow {
+  transition: all 0.25s ease !important;
+}
+
+.btn-glow:hover {
+  /* Animations removed as per user request to avoid movement */
+}
+
+/* ─── Animated Progress Bar ─────────────────────────────────── */
+.animate-progress {
+  animation: progressFill 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+}
+
+/* ─── Sidebar Active Indicator ──────────────────────────────── */
+.sidebar-active-pulse {
+  animation: pulseGlow 2.5s ease infinite;
+  border-radius: 12px;
+}
+
+/* ─── Floating Login Blobs ──────────────────────────────────── */
+.login-blob {
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+
+.login-blob-1 {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.25), transparent 70%);
+  animation: float 9s ease-in-out infinite;
+  top: -100px;
+  left: -80px;
+}
+
+.login-blob-2 {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.18), transparent 70%);
+  animation: floatReverse 12s ease-in-out infinite;
+  bottom: -80px;
+  right: -60px;
+}
+
+.login-blob-3 {
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.15), transparent 70%);
+  animation: float 14s ease-in-out infinite 2s;
+  bottom: 30%;
+  left: 60%;
+}
+
+/* ─── Flatpickr overrides ───────────────────────────────────── */
+.flatpickr-calendar {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12) !important;
+  border: 1px solid var(--app-border) !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+.flatpickr-day.selected {
+  background: var(--app-primary) !important;
+  border-color: var(--app-primary) !important;
+  box-shadow: 0 4px 12px var(--app-primary-glow) !important;
+}
+
+.flatpickr-day:hover {
+  background: rgba(99, 102, 241, 0.1) !important;
+}
+
+/* ─── Hesabat çapı: yalnız sənəd görünsün ───────────────────── */
+@media print {
+  .no-print,
+  .no-print * {
+    visibility: hidden !important;
+    display: none !important;
+  }
+  .print-only {
+    visibility: visible !important;
+    display: block !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .print-only,
+  .print-only *,
+  .report-print-preview,
+  .report-print-preview * {
+    visibility: visible !important;
+  }
+  .report-print-preview {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    display: block !important;
+  }
+}
